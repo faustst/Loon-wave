@@ -69,6 +69,34 @@ function spaceSlash() {
 
   log('공간참 발동! 적에게 35 피해!');
   render();
+}
+/* 공간참 화면 연출 */
+body.slash-shake {
+  animation: slashShake 0.35s ease;
+}
+
+@keyframes slashShake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+
+.slash-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  pointer-events: none;
+  background: white;
+  animation: slashFlash 0.45s ease-out forwards;
+}
+
+@keyframes slashFlash {
+  0% { opacity: 0; }
+  20% { opacity: 0.85; }
+  100% { opacity: 0; }
 }</style></head>
 <body><div class="wrap">
 <header class="top"><div><div class="logo">ETERNAL CHRONICLE</div><div class="tag">A PIXEL FANTASY · CARD BATTLE RPG</div></div><div class="tag">DEMO BUILD 0.1</div></header>
@@ -235,6 +263,21 @@ function spaceSlash() {
 
   ultimate = 0;
   enemy = Math.max(0, enemy - 35);
+  // 화면 흔들림
+document.body.classList.remove('slash-shake');
+void document.body.offsetWidth;
+document.body.classList.add('slash-shake');
+
+setTimeout(() => {
+  document.body.classList.remove('slash-shake');
+}, 400);
+
+// 은백색 섬광
+const flash = document.createElement('div');
+flash.className = 'slash-flash';
+document.body.appendChild(flash);
+
+setTimeout(() => flash.remove(), 500);
 
   const samuraiImage = $('samuraiImage');
 
