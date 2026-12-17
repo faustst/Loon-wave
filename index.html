@@ -229,38 +229,25 @@ function endTurn(){
   render();
 }
 
-function spaceSlash(){
+function spaceSlash() {
+  if (ultimate < 100 || ended || enemy <= 0) return;
 
-  if(ultimate<100||ended||enemy<=0)return;
+  ultimate = 0;
+  enemy = Math.max(0, enemy - 35);
 
-  ultimate=0;
+  const scene = document.createElement('div');
+  scene.className = 'slash-scene';
 
-  enemy=Math.max(0,enemy-35);
+  const img = document.createElement('img');
+  img.src = 'assets/samurai-slash.png';
+  img.alt = '사무라이 공간참';
 
-  log('⚔ 공간참 발동! 새하얀 참격이 적을 가른다! 35 피해!');
+  scene.appendChild(img);
+  document.body.appendChild(scene);
 
-  const slash=document.createElement('div');
+  setTimeout(() => scene.remove(), 1150);
 
-  slash.textContent='';
-
-  slash.style.cssText=`
-    position:fixed;
-    top:50%;
-    left:-10%;
-    width:120%;
-    height:7px;
-    background:white;
-    box-shadow:0 0 15px white,0 0 35px #dceaff;
-    transform:rotate(-12deg);
-    z-index:9999;
-    pointer-events:none;
-    animation:slashMove .5s ease-out forwards;
-  `;
-
-  document.body.appendChild(slash);
-
-  setTimeout(()=>slash.remove(),600);
-
+  log('⚔ 공간참 발동! 새하얀 참격! 35 피해!');
   render();
 }
 
