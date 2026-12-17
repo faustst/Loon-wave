@@ -48,6 +48,27 @@
 
 #ultimateButton:disabled {
   opacity: .4;
+}
+function spaceSlash() {
+  if (ended || ultimate < 100 || enemy <= 0) return;
+
+  ultimate = 0;
+  enemy = Math.max(0, enemy - 35);
+
+  const scene = document.createElement('div');
+  scene.className = 'slash-scene';
+
+  const img = document.createElement('img');
+  img.src = 'assets/samurai-slash.png';
+  img.alt = '사무라이 공간참 발도';
+
+  scene.appendChild(img);
+  document.body.appendChild(scene);
+
+  setTimeout(() => scene.remove(), 1150);
+
+  log('공간참 발동! 적에게 35 피해!');
+  render();
 }</style></head>
 <body><div class="wrap">
 <header class="top"><div><div class="logo">ETERNAL CHRONICLE</div><div class="tag">A PIXEL FANTASY · CARD BATTLE RPG</div></div><div class="tag">DEMO BUILD 0.1</div></header>
