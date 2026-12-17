@@ -9,7 +9,46 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#49305f 0,#171329 48%,#0b0a15 100%);color:var(--ink);font-family:'Gowun Dodum',sans-serif;padding:22px}
 .wrap{max-width:1200px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.logo{font-size:clamp(24px,4vw,38px);font-weight:bold;letter-spacing:2px;color:#ffe3f5;text-shadow:0 0 18px #d66bb8}.tag{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:220px 1fr 220px;gap:14px}.panel{background:linear-gradient(145deg,#211b38ee,#121020f5);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 35px #0005}.hero{min-height:400px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#34254d99,#171329ee),radial-gradient(ellipse at 50% 45%,#79518c,#171329 70%);text-align:center}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}.scene{font-size:clamp(65px,10vw,115px);filter:drop-shadow(0 0 22px #f28acb88);margin:14px}.enemy{font-size:58px;filter:drop-shadow(0 0 15px #ad8cff)}h1,h2,h3,p{margin-top:0}h2{font-size:18px;color:#f9d9f0}.stat{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:9px 0 5px}.bar{height:9px;border-radius:20px;background:#393149;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#e76db7,#ffb1d9);width:100%;transition:width .25s}.enemybar{background:linear-gradient(90deg,#9272ed,#c6a7ff)}.desc{font-size:13px;color:var(--muted);line-height:1.6}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.card{min-height:150px;text-align:left;color:var(--ink);background:linear-gradient(150deg,#34294f,#1c1830);border:1px solid #78618e;border-radius:13px;padding:13px;cursor:pointer;transition:.18s;font:inherit}.card:hover{transform:translateY(-5px);border-color:var(--pink);box-shadow:0 8px 24px #e77db533}.card:disabled{opacity:.38;cursor:not-allowed;transform:none}.card b{display:block;color:var(--gold);font-size:16px;margin-bottom:8px}.cost{float:right;color:#9bdcf5}.card small{color:var(--muted);line-height:1.5}.controls{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}button.action{background:#3c2c56;border:1px solid #8a6da5;color:white;border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer}button.action:hover{background:#594071}.log{height:94px;overflow:auto;color:#cfc3df;font-size:13px;line-height:1.7;border-top:1px solid #423653;padding-top:10px;margin-top:12px}.notice{color:#ffe1a0;font-size:13px;min-height:22px;margin-top:10px}.footer{text-align:center;color:#847a98;font-size:12px;margin:18px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.hero{min-height:300px}.cards{grid-template-columns:1fr}.top{align-items:flex-start;gap:8px;flex-direction:column}}
-</style></head>
+.ultimate-panel {
+  margin-top: 16px;
+  padding: 16px;
+  text-align: center;
+  background: linear-gradient(135deg, #29243d, #171329);
+  border: 1px solid #dceaff;
+  border-radius: 14px;
+}
+
+.ultimate-bar {
+  height: 13px;
+  background: #393149;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+#ultimateFill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #d9eaff, #ffffff);
+  box-shadow: 0 0 12px white;
+  transition: width .4s;
+}
+
+#ultimateButton {
+  width: 100%;
+  padding: 13px;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  border: 1px solid #e5efff;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #647a9f, #b8c9e8);
+  cursor: pointer;
+}
+
+#ultimateButton:disabled {
+  opacity: .4;
+}</style></head>
 <body><div class="wrap">
 <header class="top"><div><div class="logo">ETERNAL CHRONICLE</div><div class="tag">A PIXEL FANTASY · CARD BATTLE RPG</div></div><div class="tag">DEMO BUILD 0.1</div></header>
 <div class="layout">
@@ -49,7 +88,23 @@
   </p>
 </aside>
 <main><section class="panel hero"><div><div class="eyebrow">FOREST OF FORGOTTEN STARS</div><h2 style="font-size:23px;margin:8px">숲의 수호자</h2><div class="enemy">👾</div><div class="stat"><span>수호자의 HP</span><span id="enemyText">42 / 42</span></div><div class="bar"><div class="fill enemybar" id="enemyBar"></div></div></div><div class="notice" id="notice">수호자가 길을 막아섰다!</div></section>
-<div class="cards" id="cards"></div><div class="controls"><button class="action" id="endTurn">턴 종료 ↻</button><button class="action" id="restart">다시 시작</button></div><div class="log" id="log">전투가 시작됐다. 카드를 선택해 공격하거나 방어하세요.</div></main>
+<div class="cards" id="cards"></div>
+  <div class="ultimate-panel">
+  <h2>⚔ 궁극기 · 공간참</h2>
+
+  <div class="stat">
+    <span>공간 에너지</span>
+    <span id="ultimateText">0 / 100</span>
+  </div>
+
+  <div class="ultimate-bar">
+    <div id="ultimateFill"></div>
+  </div>
+
+  <button id="ultimateButton" disabled>
+    공간참 · 충전 필요
+  </button>
+</div><div class="controls"><button class="action" id="endTurn">턴 종료 ↻</button><button class="action" id="restart">다시 시작</button></div><div class="log" id="log">전투가 시작됐다. 카드를 선택해 공격하거나 방어하세요.</div></main>
 <aside class="panel"><h2>전투 정보</h2><p class="desc">적의 의도</p><div style="font-size:36px;margin:10px 0">⚔️</div><p id="intent">다음 행동: 공격 준비</p><hr style="border-color:#403552"><h2>전투 안내</h2><p class="desc">• 카드를 눌러 사용하세요.<br>• 에너지는 턴마다 3 회복됩니다.<br>• 방어도는 적의 공격을 막아줍니다.</p><p class="desc" style="color:#f5d48a">목표: 숲의 수호자를 물리치세요!</p></aside>
 </div><div class="footer">Eternal Chronicle · Fan-made prototype concept</div></div>
 <script>
