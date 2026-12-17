@@ -236,21 +236,43 @@ function spaceSlash() {
   enemy = Math.max(0, enemy - 35);
 
   const scene = document.createElement('div');
-  scene.className = 'slash-scene';
+
+  scene.style.cssText = `
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(220,240,255,0.3);
+    pointer-events: none;
+    animation: sceneFlash 1.2s ease forwards;
+  `;
 
   const img = document.createElement('img');
+
   img.src = 'assets/samurai-slash.png';
   img.alt = '사무라이 공간참';
+
+  img.style.cssText = `
+    width: min(70vw, 700px);
+    max-height: 85vh;
+    object-fit: contain;
+    animation: drawSlash 1.2s ease forwards;
+  `;
+
+  img.onerror = () => {
+    log('발도 이미지 로딩 실패! 이미지 경로를 확인해 주세요.');
+  };
 
   scene.appendChild(img);
   document.body.appendChild(scene);
 
-  setTimeout(() => scene.remove(), 1150);
+  setTimeout(() => scene.remove(), 1250);
 
-  log('⚔ 공간참 발동! 새하얀 참격! 35 피해!');
+  log('⚔ 공간참 발동! 35 피해!');
   render();
 }
-
 function restart(){
 
   hp=30;
