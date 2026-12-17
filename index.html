@@ -109,12 +109,171 @@
 </div><div class="footer">Eternal Chronicle · Fan-made prototype concept</div></div>
 <script>
 let hp=30,energy=3,enemy=42,block=0,turn=1,ended=false;
-const cards=[{name:'별빛 베기',cost:1,desc:'적에게 8 피해를 줍니다.',type:'attack',value:8},{name:'얼음 방벽',cost:1,desc:'이번 턴 방어도 7을 얻습니다.',type:'block',value:7},{name:'서리 폭발',cost:2,desc:'적에게 15 피해를 줍니다.',type:'attack',value:15}];
+let ultimate=0;
+
+const cards=[
+{name:'발도',cost:1,desc:'적에게 8 피해를 줍니다.',type:'attack',value:8},
+{name:'칼날 막기',cost:1,desc:'이번 턴 방어도 7을 얻습니다.',type:'block',value:7},
+{name:'질풍참',cost:2,desc:'적에게 15 피해를 줍니다.',type:'attack',value:15}
+];
+
 const $=id=>document.getElementById(id);
-function log(t){$('log').innerHTML=t+'<br>'+$('log').innerHTML}
-function render(){ $('hpText').textContent=hp+' / 30';$('energyText').textContent=energy+' / 3';$('enemyText').textContent=enemy+' / 42';$('hpBar').style.width=Math.max(0,hp/30*100)+'%';$('enemyBar').style.width=Math.max(0,enemy/42*100)+'%';$('cards').innerHTML='';cards.forEach((c,i)=>{let b=document.createElement('button');b.className='card';b.disabled=ended||energy<c.cost||enemy<=0||hp<=0;b.innerHTML=`<span class="cost">✦ ${c.cost}</span><b>${c.name}</b><small>${c.desc}</small>`;b.onclick=()=>play(i);$('cards').appendChild(b)});if(enemy<=0){$('notice').textContent='승리! 숲에 평화가 찾아왔다 ✨';$('intent').textContent='전투 종료';ended=true}if(hp<=0){$('notice').textContent='패배… 다시 도전해 보세요.';$('intent').textContent='전투 종료';ended=true}}
-function play(i){let c=cards[i];if(ended||energy<c.cost)return;energy-=c.cost;if(c.type==='attack'){enemy=Math.max(0,enemy-c.value);log(`${c.name}: 적에게 ${c.value} 피해!`)}else{block+=c.value;log(`${c.name}: 방어도 ${c.value} 획득!`)}render()}
-function endTurn(){if(ended)return;let dmg=turn%3===0?9:6;let taken=Math.max(0,dmg-block);hp=Math.max(0,hp-taken);log(`수호자의 공격! ${dmg} 피해 중 ${Math.min(dmg,block)} 방어, ${taken} 피해를 받았다.`);block=0;energy=3;turn++;$('intent').textContent='다음 행동: '+(turn%3===0?'강한 공격 준비':'공격 준비');render()}
-function restart(){hp=30;energy=3;enemy=42;block=0;turn=1;ended=false;$('notice').textContent='수호자가 길을 막아섰다!';$('intent').textContent='다음 행동: 공격 준비';$('log').textContent='새로운 전투가 시작됐다.';render()}
-$('endTurn').onclick=endTurn;$('restart').onclick=restart;render();
+
+function log(t){
+  $('log').innerHTML=t+'<br>'+$('log').innerHTML;
+}
+
+function render(){
+
+  $('hpText').textContent=hp+' / 30';
+  $('energyText').textContent=energy+' / 3';
+  $('enemyText').textContent=enemy+' / 42';
+
+  $('hpBar').style.width=Math.max(0,hp/30*100)+'%';
+  $('enemyBar').style.width=Math.max(0,enemy/42*100)+'%';
+
+  $('ultimateText').textContent=ultimate+' / 100';
+  $('ultimateFill').style.width=ultimate+'%';
+
+  $('ultimateButton').disabled=ultimate<100||ended||enemy<=0;
+  $('ultimateButton').textContent=
+    ultimate>=100?'⚔ 공간참 발동':'공간참 · '+ultimate+'/100';
+
+  $('cards').innerHTML='';
+
+  cards.forEach((c,i)=>{
+    let b=document.createElement('button');
+    b.className='card';
+    b.disabled=ended||energy<c.cost||enemy<=0||hp<=0;
+
+    b.innerHTML=`<span class="cost">✦ ${c.cost}</span>
+    <b>${c.name}</b><small>${c.desc}</small>`;
+
+    b.onclick=()=>play(i);
+    $('cards').appendChild(b);
+  });
+
+  if(enemy<=0){
+    $('notice').textContent='승리! 숲에 평화가 찾아왔다 ✨';
+    $('intent').textContent='전투 종료';
+    ended=true;
+  }
+
+  if(hp<=0){
+    $('notice').textContent='패배… 다시 도전해 보세요.';
+    $('intent').textContent='전투 종료';
+    ended=true;
+  }
+}
+
+function play(i){
+
+  let c=cards[i];
+
+  if(ended||energy<c.cost)return;
+
+  energy-=c.cost;
+
+  if(c.type==='attack'){
+    enemy=Math.max(0,enemy-c.value);
+    ultimate=Math.min(100,ultimate+10);
+    log(`${c.name}: 적에게 ${c.value} 피해! 궁극기 게이지 +10`);
+  }
+  else{
+    block+=c.value;
+    ultimate=Math.min(100,ultimate+8);
+    log(`${c.name}: 방어도 ${c.value} 획득! 궁극기 게이지 +8`);
+  }
+
+  render();
+}
+
+function endTurn(){
+
+  if(ended)return;
+
+  let dmg=turn%3===0?9:6;
+  let taken=Math.max(0,dmg-block);
+
+  hp=Math.max(0,hp-taken);
+
+  log(`수호자의 공격! ${dmg} 피해 중 ${Math.min(dmg,block)} 방어, ${taken} 피해를 받았다.`);
+
+  block=0;
+  energy=3;
+  turn++;
+
+  $('intent').textContent='다음 행동: '+(turn%3===0?'강한 공격 준비':'공격 준비');
+
+  render();
+}
+
+function spaceSlash(){
+
+  if(ultimate<100||ended||enemy<=0)return;
+
+  ultimate=0;
+
+  enemy=Math.max(0,enemy-35);
+
+  log('⚔ 공간참 발동! 새하얀 참격이 적을 가른다! 35 피해!');
+
+  const slash=document.createElement('div');
+
+  slash.textContent='';
+
+  slash.style.cssText=`
+    position:fixed;
+    top:50%;
+    left:-10%;
+    width:120%;
+    height:7px;
+    background:white;
+    box-shadow:0 0 15px white,0 0 35px #dceaff;
+    transform:rotate(-12deg);
+    z-index:9999;
+    pointer-events:none;
+    animation:slashMove .5s ease-out forwards;
+  `;
+
+  document.body.appendChild(slash);
+
+  setTimeout(()=>slash.remove(),600);
+
+  render();
+}
+
+function restart(){
+
+  hp=30;
+  energy=3;
+  enemy=42;
+  block=0;
+  turn=1;
+  ultimate=0;
+  ended=false;
+
+  $('notice').textContent='수호자가 길을 막아섰다!';
+  $('intent').textContent='다음 행동: 공격 준비';
+  $('log').textContent='새로운 전투가 시작됐다.';
+
+  render();
+}
+
+const slashStyle=document.createElement('style');
+
+slashStyle.textContent=`
+@keyframes slashMove {
+  from {opacity:0; transform:translateX(-30%) rotate(-12deg);}
+  30% {opacity:1;}
+  to {opacity:0; transform:translateX(30%) rotate(-12deg);}
+}`;
+
+document.head.appendChild(slashStyle);
+
+$('ultimateButton').onclick=spaceSlash;
+$('endTurn').onclick=endTurn;
+$('restart').onclick=restart;
+
+render();
 </script></body></html>
