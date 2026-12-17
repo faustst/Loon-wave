@@ -236,42 +236,18 @@ function spaceSlash() {
   ultimate = 0;
   enemy = Math.max(0, enemy - 35);
 
-  const scene = document.createElement('div');
+  const samuraiImage = $('samuraiImage');
 
-  scene.style.cssText = `
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(220,240,255,0.3);
-    pointer-events: none;
-    animation: sceneFlash 1.2s ease forwards;
-  `;
+  if (samuraiImage) {
+    samuraiImage.src = 'assets/samurai-slash.png';
 
-  const img = document.createElement('img');
+    setTimeout(() => {
+      samuraiImage.src = 'assets/samurai-portrait.png';
+    }, 1200);
+  }
 
-  img.src = 'assets/samurai-slash.png';
-  img.alt = '사무라이 공간참';
+  log('⚔ 공간참 발동! 새하얀 참격! 35 피해!');
 
-  img.style.cssText = `
-    width: min(70vw, 700px);
-    max-height: 85vh;
-    object-fit: contain;
-    animation: drawSlash 1.2s ease forwards;
-  `;
-
-  img.onerror = () => {
-    log('발도 이미지 로딩 실패! 이미지 경로를 확인해 주세요.');
-  };
-
-  scene.appendChild(img);
-  document.body.appendChild(scene);
-
-  setTimeout(() => scene.remove(), 1250);
-
-  log('⚔ 공간참 발동! 35 피해!');
   render();
 }
 function restart(){
