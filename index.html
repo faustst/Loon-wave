@@ -191,6 +191,55 @@ body.slash-shake {
 #loadingScreen.hide {
   opacity: 0;
   pointer-events: none;
+}/* 메인 메뉴 */
+#mainMenu,
+#menuPage {
+  position: fixed;
+  inset: 0;
+  z-index: 90000;
+  background: linear-gradient(
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.85)
+  );
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#mainMenu h1 {
+  position: absolute;
+  top: 20%;
+  text-align: center;
+  font-size: clamp(24px, 5vw, 42px);
+  letter-spacing: 4px;
+  color: #edf5ff;
+  text-shadow: 0 0 15px #a9cfff;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(260px, 80%);
+  margin-top: 100px;
+}
+
+.menu-buttons button,
+#menuPage button {
+  background: transparent;
+  border: 1px solid rgba(220,235,255,0.5);
+  color: white;
+  padding: 14px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.menu-buttons button:hover,
+#menuPage button:hover {
+  background: rgba(200,225,255,0.15);
 }</style></head>
 <body><div id="loadingScreen">
   <h1>ETERNAL CHRONICLE</h1>
@@ -503,8 +552,36 @@ function startGame() {
 
   setTimeout(() => {
     loadingScreen.style.display = 'none';
+    document.getElementById('mainMenu').style.display = 'flex';
   }, 1000);
 }
 
 loadingScreen.addEventListener('click', startGame);
-</script></body></html>
+function startBattle() {
+  document.getElementById('mainMenu').style.display = 'none';
+  document.getElementById('menuPage').style.display = 'none';
+}
+
+function openMenuPage(name) {
+  const page = document.getElementById('menuPage');
+
+  document.getElementById('mainMenu').style.display = 'none';
+  page.style.display = 'flex';
+
+  document.getElementById('menuPageTitle').textContent = name;
+
+  const messages = {
+    '캐릭터': '사무라이의 정보와 능력치',
+    '상점': '아이템과 카드를 구매할 수 있는 상점',
+    '설정': '게임 설정',
+    '게임 종료': '모험을 종료하시겠습니까?'
+  };
+
+  document.getElementById('menuPageText').textContent =
+    messages[name];
+}
+
+function backToMenu() {
+  document.getElementById('menuPage').style.display = 'none';
+  document.getElementById('mainMenu').style.display = 'flex';
+}</script></body></html>
