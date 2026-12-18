@@ -478,11 +478,13 @@ loadingImages.forEach(src => {
   img.src = src;
 });
 
-startButton.addEventListener('click', () => {
+function startGame() {
   loadingScreen.classList.add('hide');
 
   setTimeout(() => {
     loadingScreen.style.display = 'none';
   }, 1000);
-});
+}
+
+loadingScreen.addEventListener('click', startGame);
 </script></body></html>
