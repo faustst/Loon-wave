@@ -197,10 +197,15 @@ body.slash-shake {
   position: fixed;
   inset: 0;
   z-index: 90000;
-  background: linear-gradient(
-    rgba(0,0,0,0.55),
-    rgba(0,0,0,0.85)
-  );
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(110, 145, 190, 0.22) 0%,
+      rgba(45, 65, 100, 0.12) 30%,
+      rgba(0, 0, 0, 0.96) 75%
+    );
+
   color: white;
   display: flex;
   flex-direction: column;
@@ -263,7 +268,6 @@ body.slash-shake {
     <button onclick="openMenuPage('캐릭터')">캐릭터</button>
     <button onclick="openMenuPage('상점')">상점</button>
     <button onclick="openMenuPage('설정')">설정</button>
-    <button onclick="openMenuPage('게임 종료')">게임 종료</button>
   </div>
 
 </div>
@@ -550,10 +554,10 @@ loadingImages.forEach(src => {
 function startGame() {
   loadingScreen.classList.add('hide');
 
-  setTimeout(() => {
-    loadingScreen.style.display = 'none';
-    document.getElementById('mainMenu').style.display = 'flex';
-  }, 1000);
+setTimeout(() => {
+  loadingScreen.style.display = 'none';
+  document.getElementById('mainMenu').style.display = 'flex';
+}, 200);
 }
 
 loadingScreen.addEventListener('click', startGame);
@@ -574,7 +578,6 @@ function openMenuPage(name) {
     '캐릭터': '사무라이의 정보와 능력치',
     '상점': '아이템과 카드를 구매할 수 있는 상점',
     '설정': '게임 설정',
-    '게임 종료': '모험을 종료하시겠습니까?'
   };
 
   document.getElementById('menuPageText').textContent =
