@@ -372,7 +372,10 @@ background: #000000;
   <div class="menu-buttons">
 
 <button onclick="
-  alert('챕터 화면 존재 여부: ' + !!document.getElementById('chapterSelect'));
+  const chapter = document.getElementById('chapterSelect');
+  alert('변경 전: ' + getComputedStyle(chapter).display);
+  chapter.style.display = 'flex';
+  alert('변경 후: ' + getComputedStyle(chapter).display);
 ">
   ⚔ 챕터
 </button>
