@@ -372,11 +372,11 @@ background: #000000;
   <div class="menu-buttons">
 
 <button onclick="
-  const battle = document.getElementById('battleSelect');
   const chapter = document.getElementById('chapterSelect');
-
   chapter.style.display = 'flex';
-  battle.style.display = 'none';
+  chapter.style.zIndex = '2147483647';
+  chapter.style.background = 'black';
+  alert('챕터 화면 표시 명령 실행 완료');
 ">
   ⚔ 챕터
 </button>
