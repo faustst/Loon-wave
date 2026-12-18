@@ -262,7 +262,77 @@ background: #000000;
 
 #mainMenu .menu-buttons {
   animation-delay: 0.4s;
-}</style></head>
+}
+/* 챕터 선택 */
+#chapterSelect {
+  position: fixed;
+  inset: 0;
+  z-index: 95000;
+  background: #000;
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#chapterSelect h1 {
+  position: absolute;
+  top: 12%;
+  letter-spacing: 5px;
+  color: #dce8ff;
+  text-shadow: 0 0 15px #789dff;
+}
+
+.chapter-list {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+}
+
+.chapter-card {
+  width: 170px;
+  height: 310px;
+
+  background: rgba(30, 30, 50, 0.35);
+  border: 2px solid rgba(210, 220, 255, 0.65);
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.chapter-card:hover {
+  background: rgba(100, 120, 180, 0.2);
+  box-shadow: 0 0 25px rgba(130, 160, 255, 0.35);
+  transform: translateY(-5px);
+}
+
+.chapter-number {
+  font-size: 65px;
+}
+
+.chapter-name {
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.chapter-back {
+  margin-top: 35px;
+  padding: 12px 35px;
+  background: transparent;
+  border: 1px solid #888;
+  color: white;
+  cursor: pointer;
+}
+</style></head>
 <body><div id="loadingScreen">
   <h1>ETERNAL CHRONICLE</h1>
 
@@ -314,6 +384,33 @@ background: #000000;
     </button>
 
   </div>
+
+  <!-- 챕터 선택 화면 -->
+<div id="chapterSelect" style="display:none;">
+
+  <h1>CHAPTER SELECT</h1>
+
+  <div class="chapter-list">
+
+    <button class="chapter-card"
+      onclick="selectChapter(1)">
+      <span class="chapter-number">1</span>
+      <span class="chapter-name">늪지대</span>
+    </button>
+
+    <button class="chapter-card"
+      onclick="selectChapter(2)">
+      <span class="chapter-number">2</span>
+      <span class="chapter-name">잠김</span>
+    </button>
+
+  </div>
+
+  <button class="chapter-back" onclick="backToBattleSelect()">
+    뒤로 가기
+  </button>
+
+</div>
 
 </div><div class="wrap">
 <header class="top"><div><div class="logo">ETERNAL CHRONICLE</div><div class="tag">A PIXEL FANTASY · CARD BATTLE RPG</div></div><div class="tag">DEMO BUILD 0.1</div></header>
@@ -619,7 +716,19 @@ function openBattleMode(mode) {
 }
 
 function openChapter() {
-  openMenuPage('챕터');
+  document.getElementById('chapterSelect').style.display = 'flex';
+}
+
+function backToBattleSelect() {
+  document.getElementById('chapterSelect').style.display = 'none';
+  document.getElementById('battleSelect').style.display = 'flex';
+}
+
+function selectChapter(number) {
+  if (number === 1) {
+    openMenuPage('챕터 1 - 늪지대');
+    document.getElementById('mainMenu').style.display = 'none';
+  }
 }
 
 function openRaid() {
