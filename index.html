@@ -119,6 +119,77 @@ body.slash-shake {
   50% {
     transform: translateY(-6px);
   }
+}
+/* 로딩 화면 */
+#loadingScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.35)),
+    url('assets/loading-bg.png') center center / cover no-repeat;
+  color: white;
+  transition: opacity 1s ease;
+}
+
+#loadingScreen h1 {
+  position: absolute;
+  top: 28%;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(24px, 5vw, 42px);
+  letter-spacing: 5px;
+  color: #f1f3ff;
+  text-shadow: 0 0 15px #b9cfff;
+}
+
+#loadingText {
+  margin-top: 180px;
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+#loadingBar {
+  width: 220px;
+  height: 5px;
+  margin-top: 18px;
+  background: rgba(255,255,255,0.2);
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+#loadingFill {
+  width: 0%;
+  height: 100%;
+  background: #eaf4ff;
+  box-shadow: 0 0 12px white;
+  transition: width 0.2s;
+}
+
+#startButton {
+  margin-top: 25px;
+  padding: 12px 30px;
+  background: transparent;
+  border: 1px solid #eaf4ff;
+  color: white;
+  font-size: 18px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  animation: startGlow 1.5s infinite;
+}
+
+@keyframes startGlow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+#loadingScreen.hide {
+  opacity: 0;
+  pointer-events: none;
 }</style></head>
 <body><div id="loadingScreen">
   <h1>ETERNAL CHRONICLE</h1>
