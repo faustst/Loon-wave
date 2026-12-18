@@ -764,8 +764,11 @@ function startGame() {
 
   setTimeout(() => {
     loadingScreen.style.display = 'none';
+    loadingText.style.display = 'none';
+    startButton.style.display = 'none';
+
     document.getElementById('mainMenu').style.display = 'flex';
-  }, 0);
+  }, 1000);
 }
 
 startButton.addEventListener('click', startGame);
