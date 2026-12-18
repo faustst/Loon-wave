@@ -372,9 +372,7 @@ background: #000000;
   <div class="menu-buttons">
 
 <button onclick="
-  alert('챕터 버튼 클릭 확인!');
-  document.getElementById('battleSelect').style.display='none';
-  document.getElementById('chapterSelect').style.display='flex';
+  alert('챕터 화면 존재 여부: ' + !!document.getElementById('chapterSelect'));
 ">
   ⚔ 챕터
 </button>
