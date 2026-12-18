@@ -438,4 +438,51 @@ $('endTurn').onclick=endTurn;
 $('restart').onclick=restart;
 
 render();
+</script><script>
+const loadingImages = [
+  'assets/loading-bg.png',
+  'assets/samurai-sd.png',
+  'assets/samurai-slash.png'
+];
+
+const loadingScreen = document.getElementById('loadingScreen');
+const loadingText = document.getElementById('loadingText');
+const loadingFill = document.getElementById('loadingFill');
+const startButton = document.getElementById('startButton');
+
+let loaded = 0;
+
+function updateLoading() {
+  loaded++;
+
+  const progress = Math.round(
+    loaded / loadingImages.length * 100
+  );
+
+  loadingFill.style.width = progress + '%';
+
+  if (loaded >= loadingImages.length) {
+    loadingText.style.display = 'none';
+    document.getElementById('loadingBar').style.display = 'none';
+
+    startButton.style.display = 'block';
+  }
+}
+
+loadingImages.forEach(src => {
+  const img = new Image();
+
+  img.onload = updateLoading;
+  img.onerror = updateLoading;
+
+  img.src = src;
+});
+
+startButton.addEventListener('click', () => {
+  loadingScreen.classList.add('hide');
+
+  setTimeout(() => {
+    loadingScreen.style.display = 'none';
+  }, 1000);
+});
 </script></body></html>
