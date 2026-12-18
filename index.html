@@ -198,13 +198,7 @@ body.slash-shake {
   inset: 0;
   z-index: 90000;
 
-  background:
-    radial-gradient(
-      ellipse at center,
-      rgba(110, 145, 190, 0.22) 0%,
-      rgba(45, 65, 100, 0.12) 30%,
-      rgba(0, 0, 0, 0.96) 75%
-    );
+background: #000000;
 
   color: white;
   display: flex;
@@ -245,6 +239,28 @@ body.slash-shake {
 .menu-buttons button:hover,
 #menuPage button:hover {
   background: rgba(200,225,255,0.15);
+}
+  /* 메인 메뉴 등장 효과 */
+@keyframes menuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#mainMenu h1,
+#mainMenu .menu-buttons {
+  opacity: 0;
+  animation: menuFadeIn 1.5s ease forwards;
+}
+
+#mainMenu .menu-buttons {
+  animation-delay: 0.4s;
 }</style></head>
 <body><div id="loadingScreen">
   <h1>ETERNAL CHRONICLE</h1>
