@@ -738,11 +738,10 @@ function updateLoading() {
 
   loadingFill.style.width = progress + '%';
 
-  if (loaded >= loadingImages.length) {
-    loadingText.textContent = 'Loading Complete!';
-    loadingText.style.display = 'block';
-    startButton.style.display = 'block';
-  }
+if (loaded >= loadingImages.length) {
+  loadingText.style.display = 'none';
+  startButton.style.display = 'block';
+}
 }
 
 loadingImages.forEach(src => {
