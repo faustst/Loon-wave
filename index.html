@@ -97,6 +97,28 @@ body.slash-shake {
   0% { opacity: 0; }
   20% { opacity: 0.85; }
   100% { opacity: 0; }
+}
+/* SD 사무라이 */
+.sd-samurai {
+  position: fixed;
+  left: 3%;
+  bottom: 8%;
+  width: clamp(100px, 16vw, 180px);
+  max-height: 35vh;
+  object-fit: contain;
+  image-rendering: pixelated;
+  z-index: 100;
+  pointer-events: none;
+  animation: samuraiIdle 2s ease-in-out infinite;
+}
+
+@keyframes samuraiIdle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }</style></head>
 <body><div class="wrap">
 <header class="top"><div><div class="logo">ETERNAL CHRONICLE</div><div class="tag">A PIXEL FANTASY · CARD BATTLE RPG</div></div><div class="tag">DEMO BUILD 0.1</div></header>
@@ -321,6 +343,13 @@ slashStyle.textContent=`
 
 document.head.appendChild(slashStyle);
 
+const sdSamurai = document.createElement('img');
+
+sdSamurai.src = 'assets/samurai-sd.png';
+sdSamurai.className = 'sd-samurai';
+sdSamurai.alt = 'SD 사무라이';
+
+document.body.appendChild(sdSamurai);
 $('ultimateButton').onclick=spaceSlash;
 $('endTurn').onclick=endTurn;
 $('restart').onclick=restart;
