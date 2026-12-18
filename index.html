@@ -704,18 +704,19 @@ function startBattle() {
 }
 
 function openBattleMode(mode) {
-  document.getElementById('battleSelect').style.display = 'none';
-
   if (mode === '챕터') {
-    openChapter();
+    document.getElementById('battleSelect').style.display = 'none';
+    document.getElementById('chapterSelect').style.display = 'flex';
   }
 
   if (mode === '토벌') {
+    document.getElementById('battleSelect').style.display = 'none';
     openRaid();
   }
 }
 
 function openChapter() {
+  document.getElementById('battleSelect').style.display = 'none';
   document.getElementById('chapterSelect').style.display = 'flex';
 }
 
