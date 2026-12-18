@@ -848,6 +848,46 @@ function renderCharacters() {
 }
 
 // 메뉴 페이지 열기
+// 캐릭터 목록
+const characterRoster = [
+  {
+    name: '사무라이',
+    image: 'assets/samurai-portrait.png'
+  },
+  null,
+  null,
+  null
+];
+
+// 캐릭터 화면 그리기
+function renderCharacters() {
+  const grid = document.getElementById('characterGrid');
+  grid.innerHTML = '';
+
+  characterRoster.forEach(character => {
+    const slot = document.createElement('div');
+    slot.className = 'character-slot';
+
+    if (character) {
+      const img = document.createElement('img');
+      img.src = character.image;
+      img.alt = character.name;
+
+      const name = document.createElement('div');
+      name.className = 'character-name';
+      name.textContent = character.name;
+
+      slot.appendChild(img);
+      slot.appendChild(name);
+    } else {
+      slot.innerHTML = '<div class="character-empty">＋<br>추가 예정</div>';
+    }
+
+    grid.appendChild(slot);
+  });
+}
+
+// 메뉴 페이지 열기
 function openMenuPage(name) {
   const page = document.getElementById('menuPage');
   const isCharacter = name === '캐릭터';
