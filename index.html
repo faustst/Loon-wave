@@ -715,32 +715,32 @@ $('restart').onclick=restart;
 
 render();
 </script><script>
+const loadingScreen = document.getElementById('loadingScreen');
+const loadingText = document.getElementById('loadingText');
+const loadingFill = document.getElementById('loadingFill');
+const startButton = document.getElementById('startButton');
+
 const loadingImages = [
   'assets/loading-bg.png',
   'assets/samurai-sd.png',
   'assets/samurai-slash.png'
 ];
 
-const loadingScreen = document.getElementById('loadingScreen');
-const loadingText = document.getElementById('loadingText');
-const loadingFill = document.getElementById('loadingFill');
-const startButton = document.getElementById('startButton');
-
 let loaded = 0;
 
 function updateLoading() {
   loaded++;
 
-  const progress = Math.round(
-    loaded / loadingImages.length * 100
+  const progress = Math.min(
+    100,
+    Math.round(loaded / loadingImages.length * 100)
   );
 
   loadingFill.style.width = progress + '%';
 
   if (loaded >= loadingImages.length) {
-    loadingText.style.display = 'none';
-    document.getElementById('loadingBar').style.display = 'none';
-
+    loadingText.textContent = 'Loading Complete!';
+    loadingText.style.display = 'block';
     startButton.style.display = 'block';
   }
 }
@@ -752,18 +752,23 @@ loadingImages.forEach(src => {
   img.onerror = updateLoading;
 
   img.src = src;
+
+  // 캐시된 이미지도 확인
+  if (img.complete) {
+    updateLoading();
+  }
 });
 
 function startGame() {
   loadingScreen.classList.add('hide');
 
-setTimeout(() => {
-  loadingScreen.style.display = 'none';
-  document.getElementById('mainMenu').style.display = 'flex';
-}, 0);
+  setTimeout(() => {
+    loadingScreen.style.display = 'none';
+    document.getElementById('mainMenu').style.display = 'flex';
+  }, 1000);
 }
 
-loadingScreen.addEventListener('click', startGame);
+startButton.addEventListener('click', startGame);
 function startBattle() {
   document.getElementById('mainMenu').style.display = 'none';
   document.getElementById('menuPage').style.display = 'none';
