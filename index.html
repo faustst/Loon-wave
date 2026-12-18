@@ -804,23 +804,6 @@ function openRaid() {
 }
 
 function openMenuPage(name) {
-  const page = document.getElementById('menuPage');
-
-  document.getElementById('mainMenu').style.display = 'none';
-  page.style.display = 'flex';
-
-  document.getElementById('menuPageTitle').textContent = name;
-
-  const messages = {
-    '캐릭터': '보유 캐릭터',
-    '상점': '아이템과 카드를 구매할 수 있는 상점',
-    '설정': '게임 설정'
-  };
-
-  const isCharacter = name === '캐릭터';
-
-  document.getElementById('menuPageText').textContent =
-    messages[name];
 
   document.getElementById('menuPageText').style.display =
     isCharacter ? 'none' : 'block';
