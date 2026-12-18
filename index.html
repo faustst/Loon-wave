@@ -193,7 +193,8 @@ body.slash-shake {
   pointer-events: none;
 }/* 메인 메뉴 */
 #mainMenu,
-#menuPage {
+#menuPage,
+#battleSelect {
   position: fixed;
   inset: 0;
   z-index: 90000;
@@ -292,6 +293,28 @@ background: #000000;
   <h2 id="menuPageTitle"></h2>
   <p id="menuPageText"></p>
   <button onclick="backToMenu()">뒤로 가기</button>
+</div>
+  <!-- 전투 선택 화면 -->
+<div id="battleSelect" style="display:none;">
+
+  <h1>전투 선택</h1>
+
+  <div class="menu-buttons">
+
+    <button onclick="openBattleMode('챕터')">
+      ⚔ 챕터
+    </button>
+
+    <button onclick="openBattleMode('토벌')">
+      ☠ 토벌
+    </button>
+
+    <button onclick="backToMenu()">
+      뒤로 가기
+    </button>
+
+  </div>
+
 </div><div class="wrap">
 <header class="top"><div><div class="logo">ETERNAL CHRONICLE</div><div class="tag">A PIXEL FANTASY · CARD BATTLE RPG</div></div><div class="tag">DEMO BUILD 0.1</div></header>
 <div class="layout">
@@ -580,6 +603,27 @@ loadingScreen.addEventListener('click', startGame);
 function startBattle() {
   document.getElementById('mainMenu').style.display = 'none';
   document.getElementById('menuPage').style.display = 'none';
+  document.getElementById('battleSelect').style.display = 'flex';
+}
+
+function openBattleMode(mode) {
+  document.getElementById('battleSelect').style.display = 'none';
+
+  if (mode === '챕터') {
+    openChapter();
+  }
+
+  if (mode === '토벌') {
+    openRaid();
+  }
+}
+
+function openChapter() {
+  openMenuPage('챕터');
+}
+
+function openRaid() {
+  openMenuPage('토벌');
 }
 
 function openMenuPage(name) {
