@@ -804,18 +804,7 @@ function openRaid() {
 }
 
 function openMenuPage(name) {
-
-  document.getElementById('menuPageText').style.display =
-    isCharacter ? 'none' : 'block';
-
-  document.getElementById('characterGallery').style.display =
-    isCharacter ? 'block' : 'none';
-
-  if (isCharacter) {
-    renderCharacters();
-  }
-}
-  // 캐릭터 목록
+// 캐릭터 목록
 const characterRoster = [
   {
     name: '사무라이',
@@ -829,7 +818,6 @@ const characterRoster = [
 // 캐릭터 화면 그리기
 function renderCharacters() {
   const grid = document.getElementById('characterGrid');
-
   grid.innerHTML = '';
 
   characterRoster.forEach(character => {
@@ -837,18 +825,20 @@ function renderCharacters() {
     slot.className = 'character-slot';
 
     if (character) {
-      slot.innerHTML = `
-        <img src="${character.image}" alt="${character.name}">
-        <div class="character-name">
-          ${character.name}
-        </div>
-      `;
+      const img = document.createElement('img');
+      img.src = character.image;
+      img.alt = character.name;
+
+      const name = document.createElement('div');
+      name.className = 'character-name';
+      name.textContent = character.name;
+
+      slot.appendChild(img);
+      slot.appendChild(name);
     } else {
       slot.innerHTML = `
         <div class="character-empty">
-          ＋
-          <br>
-          추가 예정
+          ＋<br>추가 예정
         </div>
       `;
     }
@@ -856,7 +846,11 @@ function renderCharacters() {
     grid.appendChild(slot);
   });
 }
+
+// 메뉴 페이지 열기
+function openMenuPage(name) {
   const page = document.getElementById('menuPage');
+  const isCharacter = name === '캐릭터';
 
   document.getElementById('mainMenu').style.display = 'none';
   page.style.display = 'flex';
@@ -864,15 +858,26 @@ function renderCharacters() {
   document.getElementById('menuPageTitle').textContent = name;
 
   const messages = {
-    '캐릭터': '사무라이의 정보와 능력치',
+    '캐릭터': '보유 캐릭터',
     '상점': '아이템과 카드를 구매할 수 있는 상점',
-    '설정': '게임 설정',
+    '설정': '게임 설정'
   };
 
   document.getElementById('menuPageText').textContent =
-    messages[name];
+    messages[name] || '';
+
+  document.getElementById('menuPageText').style.display =
+    isCharacter ? 'none' : 'block';
+
+  document.getElementById('characterGallery').style.display =
+    isCharacter ? 'block' : 'none';
+
+  if (isCharacter) {
+    renderCharacters();
+  }
 }
 
+// 메인 메뉴로 돌아가기
 function backToMenu() {
   document.getElementById('menuPage').style.display = 'none';
   document.getElementById('mainMenu').style.display = 'flex';
