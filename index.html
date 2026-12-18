@@ -651,7 +651,7 @@ document.body.classList.add('slash-shake');
 
 setTimeout(() => {
   document.body.classList.remove('slash-shake');
-}, 400);
+}, 500);
 
 // 은백색 섬광
 const flash = document.createElement('div');
@@ -768,7 +768,7 @@ function startGame() {
     startButton.style.display = 'none';
 
     document.getElementById('mainMenu').style.display = 'flex';
-  }, 1000);
+  }, 0);
 }
 
 startButton.addEventListener('click', startGame);
