@@ -372,8 +372,11 @@ background: #000000;
   <div class="menu-buttons">
 
 <button onclick="
-  document.getElementById('battleSelect').style.display = 'none';
-  document.getElementById('chapterSelect').style.display = 'flex';
+  const battle = document.getElementById('battleSelect');
+  const chapter = document.getElementById('chapterSelect');
+
+  chapter.style.display = 'flex';
+  battle.style.display = 'none';
 ">
   ⚔ 챕터
 </button>
