@@ -372,10 +372,8 @@ background: #000000;
   <div class="menu-buttons">
 
 <button onclick="
-  const chapter = document.getElementById('chapterSelect');
-  alert('변경 전: ' + getComputedStyle(chapter).display);
-  chapter.style.display = 'flex';
-  alert('변경 후: ' + getComputedStyle(chapter).display);
+  document.getElementById('battleSelect').style.display = 'none';
+  document.getElementById('chapterSelect').style.display = 'flex';
 ">
   ⚔ 챕터
 </button>
