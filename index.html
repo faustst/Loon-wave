@@ -371,9 +371,12 @@ background: #000000;
 
   <div class="menu-buttons">
 
-    <button onclick="openBattleMode('챕터')">
-      ⚔ 챕터
-    </button>
+<button onclick="
+  document.getElementById('battleSelect').style.display='none';
+  document.getElementById('chapterSelect').style.display='flex';
+">
+ ⚔ 챕터
+</button>
 
     <button onclick="openBattleMode('토벌')">
       ☠ 토벌
