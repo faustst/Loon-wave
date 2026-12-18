@@ -204,6 +204,25 @@ body.slash-shake {
   <button id="startButton" style="display:none;">
     Touch to Start
   </button>
+</div><!-- 메인 메뉴 -->
+<div id="mainMenu" style="display:none;">
+
+  <h1>ETERNAL CHRONICLE</h1>
+
+  <div class="menu-buttons">
+    <button onclick="startBattle()">⚔ 전투 시작</button>
+    <button onclick="openMenuPage('캐릭터')">캐릭터</button>
+    <button onclick="openMenuPage('상점')">상점</button>
+    <button onclick="openMenuPage('설정')">설정</button>
+    <button onclick="openMenuPage('게임 종료')">게임 종료</button>
+  </div>
+
+</div>
+
+<div id="menuPage" style="display:none;">
+  <h2 id="menuPageTitle"></h2>
+  <p id="menuPageText"></p>
+  <button onclick="backToMenu()">뒤로 가기</button>
 </div><div class="wrap">
 <header class="top"><div><div class="logo">ETERNAL CHRONICLE</div><div class="tag">A PIXEL FANTASY · CARD BATTLE RPG</div></div><div class="tag">DEMO BUILD 0.1</div></header>
 <div class="layout">
