@@ -388,6 +388,70 @@ background: #000000;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+  /* 늪지대 스테이지 선택 맵 */
+#stageMap {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: none;
+  background: url('assets/swamp-map.png') center center / 100% 100% no-repeat;
+  color: white;
+  overflow: hidden;
+}
+
+#stageMap h1 {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: clamp(18px, 3vw, 30px);
+  letter-spacing: 4px;
+  text-shadow: 0 0 12px black;
+}
+
+.stage-button {
+  position: absolute;
+  width: clamp(55px, 9vw, 125px);
+  height: clamp(48px, 8vw, 90px);
+  transform: translate(-50%, -50%);
+  background: rgba(15, 20, 25, 0.8);
+  border: 2px solid #d9c18b;
+  border-radius: 10px;
+  color: #ffe6a8;
+  font: inherit;
+  font-size: clamp(13px, 2vw, 20px);
+  cursor: pointer;
+  text-shadow: 0 0 8px #000;
+  box-shadow: 0 0 12px #0009;
+}
+
+.stage-button:not(:disabled):hover {
+  background: rgba(130, 100, 55, 0.9);
+  box-shadow: 0 0 20px #f5d48a;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.stage-button:disabled {
+  color: #aaa;
+  border-color: #777;
+  background: rgba(10, 10, 10, 0.75);
+  cursor: not-allowed;
+}
+
+#stageBack {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 30px;
+  background: rgba(10, 10, 10, 0.8);
+  color: white;
+  border: 1px solid #d9c18b;
+  font: inherit;
+  cursor: pointer;
+}
 </style></head>
 <body><div id="loadingScreen">
   <h1>ETERNAL CHRONICLE</h1>
@@ -472,6 +536,47 @@ background: #000000;
     </button>
 
   </div>
+
+  <!-- 늪지대 스테이지 선택 -->
+<div id="stageMap">
+
+  <h1>CHAPTER 1 · SWAMP</h1>
+
+  <button class="stage-button" style="left:50%; top:51%;"
+    onclick="enterStage(1)">STAGE 1</button>
+
+  <button class="stage-button" style="left:37%; top:43%;"
+    disabled>🔒 2</button>
+
+  <button class="stage-button" style="left:26%; top:44%;"
+    disabled>🔒 3</button>
+
+  <button class="stage-button" style="left:16%; top:45%;"
+    disabled>🔒 4</button>
+
+  <button class="stage-button" style="left:23%; top:21%;"
+    disabled>🔒 5</button>
+
+  <button class="stage-button" style="left:33%; top:20%;"
+    disabled>🔒 6</button>
+
+  <button class="stage-button" style="left:41%; top:18%;"
+    disabled>🔒 7</button>
+
+  <button class="stage-button" style="left:68%; top:17%;"
+    disabled>🔒 8</button>
+
+  <button class="stage-button" style="left:79%; top:17%;"
+    disabled>🔒 9</button>
+
+  <button class="stage-button" style="left:92%; top:13%;"
+    disabled>🔒 10</button>
+
+  <button id="stageBack" onclick="backToChapter()">
+    뒤로 가기
+  </button>
+
+</div>
 
   <button class="chapter-back" onclick="backToBattleSelect()">
     뒤로 가기
@@ -802,8 +907,24 @@ function backToBattleSelect() {
 
 function selectChapter(number) {
   if (number === 1) {
-    openMenuPage('챕터 1 - 늪지대');
-    document.getElementById('mainMenu').style.display = 'none';
+    document.getElementById('chapterSelect').style.display = 'none';
+    document.getElementById('stageMap').style.display = 'block';
+  }
+}
+
+function backToChapter() {
+  document.getElementById('stageMap').style.display = 'none';
+  document.getElementById('chapterSelect').style.display = 'flex';
+}
+
+function enterStage(number) {
+  if (number === 1) {
+    document.getElementById('stageMap').style.display = 'none';
+
+    // 기존 전투 화면 표시
+    document.querySelector('.wrap').style.display = 'block';
+
+    restart();
   }
 }
 
