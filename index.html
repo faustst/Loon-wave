@@ -467,6 +467,36 @@ background: #000000;
   z-index: 2;
 }
 </pre>
+
+  #stageConfirm {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.confirm-box {
+  width: min(85%, 350px);
+  padding: 25px;
+  text-align: center;
+  color: white;
+  background: #202b29;
+  border: 2px solid #d9c18b;
+  border-radius: 12px;
+  box-shadow: 0 0 25px #000;
+}
+
+.confirm-box button {
+  margin: 10px 5px 0;
+  padding: 10px 22px;
+  color: white;
+  background: #55452d;
+  border: 1px solid #d9c18b;
+  cursor: pointer;
+}
 </style></head>
 <body><div id="loadingScreen">
   <h1>ETERNAL CHRONICLE</h1>
@@ -480,6 +510,21 @@ background: #000000;
   <button id="startButton" style="display:none;">
     Touch to Start
   </button>
+
+  <div id="stageConfirm" style="display:none;">
+  <div class="confirm-box">
+    <h2>전투 입장</h2>
+    <p>전투에 입장하시겠습니까?</p>
+
+    <button onclick="confirmEnterStage()">
+      확인
+    </button>
+
+    <button onclick="closeStageConfirm()">
+      취소
+    </button>
+  </div>
+</div>
 </div><!-- 메인 메뉴 -->
 <div id="mainMenu" style="display:none;">
 
@@ -932,11 +977,23 @@ function backToChapter() {
   document.getElementById('chapterSelect').style.display = 'flex';
 }
 
+let selectedStage = 0;
+
 function enterStage(number) {
-  if (number === 1) {
+  selectedStage = number;
+
+  document.getElementById('stageConfirm').style.display = 'flex';
+}
+
+function closeStageConfirm() {
+  document.getElementById('stageConfirm').style.display = 'none';
+}
+
+function confirmEnterStage() {
+  if (selectedStage === 1) {
+    document.getElementById('stageConfirm').style.display = 'none';
     document.getElementById('stageMap').style.display = 'none';
 
-    // 기존 전투 화면 표시
     document.querySelector('.wrap').style.display = 'block';
 
     restart();
