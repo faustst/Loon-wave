@@ -980,11 +980,13 @@ function backToChapter() {
 let selectedStage = 0;
 
 function enterStage(number) {
-  alert("스테이지 버튼이 눌렸어!");
-
   selectedStage = number;
 
-  document.getElementById('stageConfirm').style.display = 'flex';
+  const popup = document.getElementById('stageConfirm');
+
+  alert("확인 창 찾기: " + (popup !== null));
+
+  popup.style.display = 'flex';
 }
 
 function closeStageConfirm() {
