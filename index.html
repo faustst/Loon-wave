@@ -972,11 +972,15 @@ function enterStage(number) {
   popup.style.alignItems = 'center';
   popup.style.justifyContent = 'center';
 
-  alert(
-  "팝업 display: " + popup.style.display +
-  "\n팝업 크기: " + popup.offsetWidth + " x " + popup.offsetHeight +
-  "\n부모 요소: " + popup.parentElement.tagName +
-  "\n부모 ID: " + popup.parentElement.id
+const box = popup.querySelector('.confirm-box');
+
+alert(
+  "팝업 표시: " + getComputedStyle(popup).display +
+  "\n팝업 투명도: " + getComputedStyle(popup).opacity +
+  "\n팝업 가시성: " + getComputedStyle(popup).visibility +
+  "\n확인 상자 존재: " + (box !== null) +
+  "\n확인 상자 크기: " +
+  (box ? box.offsetWidth + " x " + box.offsetHeight : "없음")
 );
 }
 
