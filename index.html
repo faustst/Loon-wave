@@ -967,7 +967,13 @@ function enterStage(number) {
   popup.style.display = 'flex';
   popup.style.position = 'fixed';
   popup.style.inset = '0';
-  popup.style.zIndex = '999999';
+  popup.style.zIndex = '2147483647';
+  popup.style.pointerEvents = 'auto';
+popup.style.visibility = 'visible';
+popup.style.opacity = '1';
+
+popup.querySelector('.confirm-box').style.position = 'relative';
+popup.querySelector('.confirm-box').style.zIndex = '2147483647';
   popup.style.background = 'rgba(0,0,0,0.8)';
   popup.style.alignItems = 'center';
   popup.style.justifyContent = 'center';
