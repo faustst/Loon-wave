@@ -984,9 +984,13 @@ function enterStage(number) {
 
   const popup = document.getElementById('stageConfirm');
 
-  alert("확인 창 찾기: " + (popup !== null));
-
   popup.style.display = 'flex';
+  popup.style.position = 'fixed';
+  popup.style.inset = '0';
+  popup.style.zIndex = '999999';
+  popup.style.background = 'rgba(0,0,0,0.8)';
+  popup.style.alignItems = 'center';
+  popup.style.justifyContent = 'center';
 }
 
 function closeStageConfirm() {
