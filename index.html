@@ -971,13 +971,14 @@ function enterStage(number) {
   popup.style.background = 'rgba(0,0,0,0.8)';
   popup.style.alignItems = 'center';
   popup.style.justifyContent = 'center';
-}
+
   alert(
   "팝업 display: " + popup.style.display +
   "\n팝업 크기: " + popup.offsetWidth + " x " + popup.offsetHeight +
   "\n부모 요소: " + popup.parentElement.tagName +
   "\n부모 ID: " + popup.parentElement.id
 );
+}
 
 function closeStageConfirm() {
   document.getElementById('stageConfirm').style.display = 'none';
